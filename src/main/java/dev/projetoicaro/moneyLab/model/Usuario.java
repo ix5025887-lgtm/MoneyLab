@@ -19,20 +19,16 @@ public class Usuario {
     @Column(unique = true)
     private String email;
     private String senha_hash;
-    private BigDecimal renda_mensal_base;
 
 
     @CreatedDate
     @Column(nullable = false, updatable = false)
     private LocalDateTime data_criacao;
 
-    public Usuario(Long id, String nome, String email, String senha_hash, BigDecimal renda_mensal_base, LocalDateTime data_criação) {
-        this.id = id;
+    public Usuario( String nome, String email, String senha_hash, BigDecimal renda_mensal_base) {
         this.nome = nome;
         this.email = email;
         this.senha_hash = senha_hash;
-        this.renda_mensal_base = renda_mensal_base;
-        this.data_criacao = data_criação;
     }
 
     public Usuario() {
@@ -68,14 +64,6 @@ public class Usuario {
 
     public void setSenha_hash(String senha_hash) {
         this.senha_hash = senha_hash;
-    }
-
-    public BigDecimal getRenda_mensal_base() {
-        return renda_mensal_base;
-    }
-
-    public void setRenda_mensal_base(BigDecimal renda_mensal_base) {
-        this.renda_mensal_base = renda_mensal_base;
     }
 
     public LocalDateTime getData_criação() {
