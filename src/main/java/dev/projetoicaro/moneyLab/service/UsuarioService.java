@@ -1,29 +1,32 @@
 package dev.projetoicaro.moneyLab.service;
+
+import dev.projetoicaro.moneyLab.dto.PerfilRequest;
+import dev.projetoicaro.moneyLab.exception.NaoEncontradoException;
 import dev.projetoicaro.moneyLab.model.Usuario;
 import dev.projetoicaro.moneyLab.repository.UsuarioRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
-import java.util.Optional;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
-public class UsuarioService  {
-
+public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
 
-    public UsuarioService(UsuarioRepository usuarioRepository ) {
+    public UsuarioService(UsuarioRepository usuarioRepository) {
         this.usuarioRepository = usuarioRepository;
     }
 
-    //lista de usuarios
-    public List<Usuario> getAll(){return usuarioRepository.findAll();}
+    //buscar pelo id (o id vem do token)
+    public Usuario buscar(Long id) {
+        return usuarioRepository.findById(id).orElseThrow(() -> new NaoEncontradoException("Usuário não encontrado."));
+    }
 
-    //adicionar
-    public Usuario save(Usuario usuario){return usuarioRepository.save(usuario);}
-
-    //deletar
-    public void delete(Long id){usuarioRepository.deleteById(id);}
+    //atualizar nome e meta de renda
+    @Transactional
+    public Usuario atualizarPerfil(Long id, PerfilRequest dados) {
+        Usuario usuario = buscar(id);
+        usuario.setNome(dados.nome().trim());
+        usuario.setRendaMensalBase(dados.metaRendaMensal());
+        return usuarioRepository.save(usuario);
+    }
 }
-

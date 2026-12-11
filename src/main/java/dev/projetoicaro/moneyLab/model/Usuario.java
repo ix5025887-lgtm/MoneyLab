@@ -1,6 +1,5 @@
 package dev.projetoicaro.moneyLab.model;
 
-import dev.projetoicaro.moneyLab.service.UsuarioService;
 import jakarta.persistence.*;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
@@ -9,6 +8,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "usuarios")
 @EntityListeners(AuditingEntityListener.class)
 public class Usuario {
     @Id
@@ -18,28 +18,29 @@ public class Usuario {
 
     @Column(unique = true)
     private String email;
-    private String senha_hash;
 
+    @Column(name = "senha_hash")
+    private String senhaHash;
+
+    // meta de renda mensal do perfil (opcional)
+    @Column(name = "renda_mensal_base", precision = 12, scale = 2)
+    private BigDecimal rendaMensalBase;
 
     @CreatedDate
-    @Column(nullable = false, updatable = false)
-    private LocalDateTime data_criacao;
+    @Column(name = "criado_em", nullable = false, updatable = false)
+    private LocalDateTime criadoEm;
 
-    public Usuario( String nome, String email, String senha_hash, BigDecimal renda_mensal_base) {
+    public Usuario(String nome, String email, String senhaHash) {
         this.nome = nome;
         this.email = email;
-        this.senha_hash = senha_hash;
+        this.senhaHash = senhaHash;
     }
 
-    public Usuario() {
+    protected Usuario() {
     }
 
     public Long getId() {
         return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public String getNome() {
@@ -58,19 +59,23 @@ public class Usuario {
         this.email = email;
     }
 
-    public String getSenha_hash() {
-        return senha_hash;
+    public String getSenhaHash() {
+        return senhaHash;
     }
 
-    public void setSenha_hash(String senha_hash) {
-        this.senha_hash = senha_hash;
+    public void setSenhaHash(String senhaHash) {
+        this.senhaHash = senhaHash;
     }
 
-    public LocalDateTime getData_criação() {
-        return data_criacao;
+    public BigDecimal getRendaMensalBase() {
+        return rendaMensalBase;
     }
 
-    public void setData_criação(LocalDateTime data_criação) {
-        this.data_criacao = data_criação;
+    public void setRendaMensalBase(BigDecimal rendaMensalBase) {
+        this.rendaMensalBase = rendaMensalBase;
+    }
+
+    public LocalDateTime getCriadoEm() {
+        return criadoEm;
     }
 }

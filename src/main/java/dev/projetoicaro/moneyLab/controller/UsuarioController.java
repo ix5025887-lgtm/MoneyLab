@@ -1,14 +1,16 @@
 package dev.projetoicaro.moneyLab.controller;
 
-import dev.projetoicaro.moneyLab.model.Usuario;
+import dev.projetoicaro.moneyLab.dto.PerfilRequest;
+import dev.projetoicaro.moneyLab.dto.UsuarioResponse;
 import dev.projetoicaro.moneyLab.service.UsuarioService;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.validation.Valid;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
+// Perfil do usuário logado (/usuarios/me)
 @RestController
-@RequestMapping("/usuario")
+@RequestMapping("/usuarios")
 public class UsuarioController {
     private final UsuarioService usuarioService;
 
@@ -16,11 +18,11 @@ public class UsuarioController {
         this.usuarioService = usuarioService;
     }
 
-    @GetMapping
-    public List<Usuario> getAll(){return usuarioService.getAll();}
+    @GetMapping("/me")
+    public UsuarioResponse perfil(@AuthenticationPrincipal Jwt token){return UsuarioResponse.from(usuarioService.buscar(UsuarioLogado.id(token)));}
 
-    @PostMapping
-    public Usuario create(@RequestBody Usuario usuario){return usuarioService.save(usuario); }
-
-
+    @PutMapping("/me")
+    public UsuarioResponse atualizar(@AuthenticationPrincipal Jwt token, @RequestBody @Valid PerfilRequest dados){
+        return UsuarioResponse.from(usuarioService.atualizarPerfil(UsuarioLogado.id(token), dados));
+    }
 }
